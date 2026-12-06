@@ -1353,7 +1353,9 @@
   align-items: flex-end;
   width: min(90%,44px);
   border-bottom: 1px solid var(--border);
+  height: 145px;
   min-height: 145px;
+  flex: none;
 }
 
 .chart-bar {

@@ -4,20 +4,23 @@ import { request } from '../services/api.js'
 export function useResource(path,initial=null) {
   const [data,setData]=useState(initial)
   const [loading,setLoading]=useState(true)
+  const [refreshing,setRefreshing]=useState(false)
   const [error,setError]=useState('')
   const [revision,setRevision]=useState(0)
-  const current=useRef(initial)
+  const loadedPath=useRef(null)
   const reload=useCallback(()=>setRevision(value=>value+1),[])
 
   useEffect(()=>{
     const controller=new AbortController()
     let active=true
-    setLoading(true)
+    const isRefresh=loadedPath.current===path
+    setLoading(!isRefresh)
+    setRefreshing(isRefresh)
     setError('')
     request(path,{signal:controller.signal})
       .then(value=>{
         if(active) {
-          current.current=value
+          loadedPath.current=path
           setData(value)
         }
       })
@@ -25,7 +28,10 @@ export function useResource(path,initial=null) {
         if(active && error.name!=='AbortError') setError(error.message)
       })
       .finally(()=>{
-        if(active) setLoading(false)
+        if(active) {
+          setLoading(false)
+          setRefreshing(false)
+        }
       })
     return ()=>{
       active=false
@@ -33,7 +39,14 @@ export function useResource(path,initial=null) {
     }
   },[path,revision])
 
-  return {data,loading,error,reload,setData}
+  return {
+    data,
+    loading:loading||loadedPath.current!==path,
+    refreshing,
+    error,
+    reload,
+    setData
+  }
 }
 
 export function useAction(onSuccess) {
