@@ -32,7 +32,8 @@ export default function ChoreTracker() {
     setParentApprovedField,
     setRequiredField,
     setOptionalField,
-    loading
+    loading,
+    error
   } = useWeekDoc(WEEK_START_ISO)
 
   const [expandedTasks, setExpandedTasks] = useState({})
@@ -219,6 +220,7 @@ export default function ChoreTracker() {
 
   return (
     <div className="min-h-screen bg-[#C5B358] p-2">
+      {error && <div role="alert" className="bg-red-100 text-red-900 p-3 mb-2 rounded">{error}</div>}
       <PinModal isOpen={pinModal.open} onClose={() => setPinModal({ open: false, action: '', callback: null })} onSuccess={() => pinModal.callback?.()} action={pinModal.action} />
 
       <div className="relative bg-linear-to-br from-amber-50 via-orange-50 to-yellow-50 rounded-2xl p-3 min-h-screen" style={{ boxShadow: 'inset 0 0 0 3px #8B7355, inset 0 0 0 6px #C5B358, inset 0 0 0 9px #4CAF50' }}>

@@ -275,6 +275,6 @@ export function reviewQueue(db) {
   return db.prepare(`
     SELECT occurrences.*, members.name AS assignee_name
     FROM occurrences LEFT JOIN members ON members.id=occurrences.assignee_id
-    WHERE status='submitted' ORDER BY due_date,id
+    WHERE status='submitted' ORDER BY occurrences.due_date,occurrences.id
   `).all().map(toOccurrence)
 }
