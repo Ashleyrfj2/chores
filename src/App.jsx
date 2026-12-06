@@ -2,6 +2,16 @@ import React,{useEffect,useState} from 'react'
 import { HouseholdProvider } from './context/Household.jsx'
 import Layout,{validPages} from './components/Layout.jsx'
 import Dashboard from './pages/Dashboard.jsx'
+import Calendar from './pages/Calendar.jsx'
+import Chores from './pages/Chores.jsx'
+import Routines from './pages/Routines.jsx'
+import Reviews from './pages/Reviews.jsx'
+import Members from './pages/Members.jsx'
+import Rewards from './pages/Rewards.jsx'
+import Reminders from './pages/Reminders.jsx'
+import Reports from './pages/Reports.jsx'
+import History from './pages/History.jsx'
+import Settings from './pages/Settings.jsx'
 import ChoreTracker from './components/ChoreTracker.jsx'
 import './styles/app.css'
 
@@ -12,6 +22,16 @@ function currentPage() {
 
 const views={
   dashboard:Dashboard,
+  calendar:Calendar,
+  chores:Chores,
+  routines:Routines,
+  reviews:Reviews,
+  members:Members,
+  rewards:Rewards,
+  reminders:Reminders,
+  reports:Reports,
+  history:History,
+  settings:Settings,
   weekly:ChoreTracker
 }
 
