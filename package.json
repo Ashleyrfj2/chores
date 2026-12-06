@@ -1,0 +1,31 @@
+{
+  "name": "household-chores",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "server": "node server/index.mjs",
+    "web": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test",
+    "loc": "node scripts/loc.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "0.288.0",
+    "react": "18.2.0",
+    "react-dom": "18.2.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.1.18",
+    "@vitejs/plugin-react": "4.3.4",
+    "autoprefixer": "10.4.20",
+    "postcss": "8.4.49",
+    "tailwindcss": "4.1.18",
+    "vite": "5.4.11"
+  }
+}
