@@ -1,0 +1,19 @@
+name: Verify local application
+on:
+  push:
+    branches: [verify-local-build]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm test
+      - run: npm run loc
+      - run: npm install --no-audit --no-fund
+      - run: npm run build
